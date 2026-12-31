@@ -24,12 +24,12 @@ def test_document_message_redacts_credentials_and_internal_ids():
             "id": "doc-1",
             "progress_msg": (
                 "Authorization: Bearer secret-value "
-                "user=221200e0ace611f1b110c35aea857303"
+                "user=a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4"
             ),
         }
     )
     assert "secret-value" not in document.message
-    assert "221200e0ace611f1b110c35aea857303" not in document.message
+    assert "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4" not in document.message
 
 
 def test_dataset_name_collision_gets_private_suffix(monkeypatch):
